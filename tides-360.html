@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة المد والجزر 360°</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:400 17px/1.7 Cairo,Tahoma,Arial,sans-serif;background:#0a2540;color:#fff;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#0f3460}
+header h1{font-size:18px;margin:0;flex:1;min-width:140px}
+.btn{background:#ffb703;color:#0a2540;border:0;border-radius:12px;padding:9px 16px;font:700 16px Cairo,Tahoma,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.s{background:#1d5a8f;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+#dots{display:flex;gap:6px}
+#dots i{width:14px;height:14px;border-radius:50%;background:#35639a}
+#dots i.on{background:#ffb703}#dots i.done{background:#2ec4b6}
+#stage{position:relative;flex:1;min-height:36vh;direction:ltr;background:#000}
+#pano{position:absolute;inset:0}
+#info{position:absolute;inset:auto 10px 10px 10px;background:rgba(10,37,64,.94);border:2px solid #ffb703;border-radius:14px;padding:10px 14px;direction:rtl;z-index:9;display:none;font-size:16px}
+#info b{color:#ffb703}
+#info button{float:left}
+.hs{width:30px;height:30px;border-radius:50%;background:#ffb703 !important;border:3px solid #fff;box-shadow:0 0 10px #000;cursor:pointer}
+.hs::after{content:"i";position:absolute;inset:0;text-align:center;font:900 17px/24px Cairo,sans-serif;color:#0a2540}
+.lbl{position:absolute;top:32px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.65);padding:0 8px;border-radius:8px;font:700 14px Cairo,sans-serif;color:#fff}
+#panel{max-height:52vh;overflow:auto;padding:12px 14px;background:#eef5fb;color:#0a2540}
+#panel h2{margin:0 0 4px;font-size:20px}
+.task{background:#fff;border-right:6px solid #2ec4b6;padding:8px 12px;border-radius:8px;margin:6px 0}
+input[type=range]{width:100%;accent-color:#0f3460;height:30px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chips span{background:#0f3460;color:#fff;padding:3px 12px;border-radius:20px;font-weight:700}
+.chips span.hi{background:#1b8a5a}.chips span.lo{background:#b5651d}
+textarea{width:100%;min-height:60px;border:2px solid #9bb7d4;border-radius:10px;padding:8px;font:inherit;margin:6px 0}
+#q{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;border:2px solid #0f3460}
+#q h3{margin:0 0 4px;font-size:18px}
+.opt{display:block;width:100%;text-align:right;background:#eef5fb;border:2px solid #9bb7d4;border-radius:10px;padding:8px 12px;margin:6px 0;font:inherit;color:#0a2540;cursor:pointer}
+.opt.ok{background:#c9f2dc;border-color:#1b8a5a}.opt.no{background:#ffe0cc;border-color:#d9622b}
+#fb{margin-top:6px;padding:0 4px;font-weight:700}
+#fb.good{color:#14683f}#fb.bad{color:#a8480f}
+table{border-collapse:collapse;width:100%;background:#fff;margin:6px 0}
+td,th{border:1px solid #9bb7d4;padding:5px 8px;text-align:center}
+th{background:#0f3460;color:#fff}
+tr.rw{cursor:pointer}tr.rw:hover,tr.rw.sel{background:#fff1c9}
+.bar{height:14px;background:#cfe0f0;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#1b8a5a;transition:width .2s}
+#start{position:fixed;inset:0;background:linear-gradient(#0a2540,#0f3460);z-index:99;overflow:auto;padding:20px;display:flex;justify-content:center}
+#start>div{max-width:620px;width:100%}
+#start h1{font-size:28px;margin:6px 0}
+#start li{margin:4px 0}
+details{background:#16467a;border-radius:12px;padding:8px 14px;margin:14px 0;font-size:16px}
+summary{cursor:pointer;font-weight:700}
+.badge{text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div id="start"><div>
+ <h1>🌊 رحلة المد والجزر</h1>
+ <p>أنت عالِم محيطات صغير. ستزور ثلاثة أماكن بزاوية 360°.</p>
+ <ul>
+  <li>اسحب الشاشة بإصبعك أو بالفأرة لتنظر حولك.</li>
+  <li>اضغط على الأزرار الصفراء <b>i</b> لتقرأ معلومة.</li>
+  <li>حرّك الأشرطة، وسجّل توقعك، ثم أجب عن السؤال.</li>
+  <li>على الجوال يمكنك تدوير الجهاز بزر الجيروسكوب في الزاوية.</li>
+ </ul>
+ <button class="btn" id="go">ابدأ الرحلة</button>
+ <details><summary>👩‍🏫 دليل المعلم</summary>
+  <p><b>دور المعلم:</b></p>
+  <ul>
+   <li>يطرح أسئلة موجهة ولا يعطي الإجابة مباشرة.</li>
+   <li>الشاطئ: «ماذا تلاحظ على الماء حين يتحرك القمر؟»</li>
+   <li>المرفأ: «لماذا لا يخرج القارب وقت الجزر؟ ما الدليل من الجدول؟»</li>
+   <li>الفضاء: «أين تقع الشمس والقمر والأرض حين يكون المد أعلى؟»</li>
+   <li>يناقش استنتاجات التلاميذ ويطلب الدليل من المشهد.</li>
+  </ul>
+  <p><b>دور التلميذ:</b></p>
+  <ul>
+   <li>يلاحظ المشهد بدقة.</li>
+   <li>يسجل توقعه قبل أن يجرب.</li>
+   <li>يشارك استنتاجه ويدافع عنه بدليل.</li>
+  </ul>
+  <p><b>تنبيهات:</b> المشاهد نموذج مبسّط ومبالغ في رسمه للتوضيح. جدول المرفأ افتراضي للتدريب وليس جدولًا حقيقيًا. لاستبدال الصور بصور 360 حقيقية عدّل المتغير <code>CFG.PANO</code> في أعلى الكود.</p>
+ </details>
+</div></div>
+
+<header>
+ <h1 id="ttl">المد والجزر</h1>
+ <div id="dots"><i></i><i></i><i></i><i></i></div>
+ <button class="btn s" id="gd">دليل المعلم</button>
+ <a class="btn s" id="back" href="#">العودة إلى واجهة الهدف التعليمي</a>
+</header>
+<div id="stage"><div id="pano"></div><div id="info"></div></div>
+<div id="panel"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script>
+/* ===== إعدادات قابلة للتغيير ===== */
+const CFG={
+ BACK_URL:"#",                       // رابط واجهة الهدف التعليمي
+ PANO:{beach:"",harbor:"",space:""}, // ضعي رابط صورة 360 (equirectangular 2:1) لاستبدال الرسم البرمجي
+ TERMS:{                             // المصطلحات (تحقّقي منها مع كتاب الصف)
+  high:"المد الأعلى", highSci:"المد الربيعي",
+  low:"المد الأقل",   lowSci:"المد المحاقي"
+ },
+ BOAT_MIN:1.5,                       // أقل ارتفاع ماء (م) يحتاجه القارب في المرفأ (قيمة افتراضية)
+ TABLE:[["06:00",2.5,"مد عالٍ"],["09:00",1.3,"الماء ينخفض"],["12:15",0.4,"جزر (أدنى مستوى)"],["15:30",1.3,"الماء يرتفع"],["18:30",2.4,"مد عالٍ"]]
+};
+/* ================================= */
+const $=id=>document.getElementById(id),W=2048,H=1024,PI=Math.PI;
+const Y=x=>(x/W-.5)*360,P=y=>90-y/H*180;
+$('back').href=CFG.BACK_URL;
+let PCV;function cv(own){let c;if(own||!PCV){c=document.createElement('canvas');c.width=W;c.height=H;if(!own)PCV=c}else c=PCV;const x=c.getContext('2d');x.globalAlpha=1;x.setLineDash([]);return[c,x]}
+function lg(x,y0,y1,s){const g=x.createLinearGradient(0,y0,0,y1);s.forEach(a=>g.addColorStop(a[0],a[1]));return g}
+function moonDisc(x,cx,cy,r){let g=x.createRadialGradient(cx,cy,r*.6,cx,cy,r*2.6);g.addColorStop(0,'rgba(255,250,220,.55)');g.addColorStop(1,'rgba(255,250,220,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*2.6,0,7);x.fill();x.fillStyle='#f4efd9';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle='rgba(150,140,120,.35)';[[-.3,-.2,.22],[.25,.1,.3],[-.1,.45,.15]].forEach(a=>{x.beginPath();x.arc(cx+a[0]*r,cy+a[1]*r,a[2]*r,0,7);x.fill()})}
+
+/* ---- المشهد 1: الشاطئ ---- */
+const lvl=t=>.5+.5*Math.cos(2*PI*t/12.4);          // مستوى الماء 0..1 (دورة 12.4 ساعة)
+const moonPos=t=>{const d=t-12.4;return Math.abs(d)<6.2?{alt:70*Math.cos(PI*d/12.4),az:180+90*d/6.2}:null};
+function drawBeach(t){const[c,x]=cv();
+ x.fillStyle=lg(x,0,512,[[0,'#27407a'],[.6,'#6f8fd0'],[1,'#f2c9a0']]);x.fillRect(0,0,W,512);
+ x.fillStyle=lg(x,512,H,[[0,'#e8cf9b'],[1,'#cdaa6c']]);x.fillRect(0,512,W,512);
+ const wy=640+lvl(t)*220;
+ x.beginPath();x.moveTo(150,512);x.lineTo(1898,512);for(let i=1760;i>=330;i-=20)x.lineTo(i,wy+Math.sin(i/40)*9);x.closePath();
+ x.fillStyle=lg(x,512,wy,[[0,'#3a8fb7'],[1,'#1fb5a8']]);x.fill();
+ x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();for(let i=1760;i>=330;i-=20)x.lineTo(i,wy+Math.sin(i/40)*9);x.stroke();
+ x.strokeStyle='rgba(90,60,20,.55)';x.setLineDash([16,10]);x.lineWidth=3;x.beginPath();x.moveTo(300,868);x.lineTo(1800,868);x.stroke();x.setLineDash([]);
+ x.fillStyle='#fff';x.fillRect(1004,720,40,180);x.fillStyle='#0a2540';for(let k=0;k<9;k++)x.fillRect(1004,730+k*20,k%2?20:34,4);
+ const m=moonPos(t);if(m)moonDisc(x,m.az/360*W,512-m.alt/90*512,38);
+ return c}
+
+/* ---- المشهد 2: المرفأ ---- */
+function boat(x,bx,by,col,tilt){x.save();x.translate(bx,by);x.rotate(tilt);x.fillStyle=col;x.beginPath();x.moveTo(-90,0);x.lineTo(90,0);x.lineTo(60,32);x.lineTo(-60,32);x.fill();x.fillStyle='#fff';x.fillRect(-20,-30,40,30);x.fillStyle='#5a3a1a';x.fillRect(-3,-80,6,50);x.restore()}
+function drawHarbor(l){const[c,x]=cv();
+ x.fillStyle=lg(x,0,512,[[0,'#6ec6ff'],[1,'#d8f1ff']]);x.fillRect(0,0,W,512);
+ x.fillStyle='#8fb39a';x.beginPath();x.moveTo(0,512);for(let i=0;i<=W;i+=64)x.lineTo(i,470-Math.abs(Math.sin(i/260))*45);x.lineTo(W,512);x.fill();
+ const ny=700+l*45;
+ x.fillStyle=lg(x,512,ny,[[0,'#2b7fae'],[1,'#37a6b8']]);x.fillRect(0,512,W,ny-512);
+ x.fillStyle='#6b4f33';x.fillRect(0,ny,W,840-ny);
+ x.fillStyle='#8a8f98';x.fillRect(0,840,W,184);x.fillStyle='#6f747c';for(let i=0;i<W;i+=128)x.fillRect(i,840,5,184);
+ x.fillStyle='#4a3520';for(let i=150;i<W;i+=300)x.fillRect(i,600,14,240);
+ const fl=l>=CFG.BOAT_MIN;
+ [[420,'#d1495b'],[1560,'#edae49']].forEach(b=>boat(x,b[0],fl?620:ny+14,b[1],fl?0:.16));
+ x.fillStyle='#fff';x.fillRect(994,540,60,300);x.fillStyle='#4aa3df';x.fillRect(994,840-l*80,60,l*80);
+ x.fillStyle='#0a2540';for(let k=0;k<=6;k++)x.fillRect(994,840-k*40,k%2?22:38,3);
+ return c}
+
+/* ---- المشهد 3: الفضاء ---- */
+let STARS;function stars(){if(STARS)return STARS;const[c,x]=cv(1);x.fillStyle='#02030a';x.fillRect(0,0,W,H);let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<900;i++){x.globalAlpha=.3+r()*.7;x.fillStyle='#fff';x.beginPath();x.arc(r()*W,r()*H,r()*1.6+.3,0,7);x.fill()}return STARS=c}
+const mpos=th=>{const a=th*PI/180;return{x:1024-190*Math.cos(a),y:512+28*Math.sin(a),s:1+.3*Math.sin(a)}};
+function drawSpace(th){const[c,x]=cv();x.drawImage(stars(),0,0);
+ const co=Math.cos(th*PI/180),m=mpos(th);let g=x.createRadialGradient(644,512,20,644,512,260);
+ g.addColorStop(0,'#fff6c0');g.addColorStop(.35,'#ffb703');g.addColorStop(1,'rgba(255,140,0,0)');x.fillStyle=g;x.beginPath();x.arc(644,512,260,0,7);x.fill();
+ x.fillStyle='#ffd34d';x.beginPath();x.arc(644,512,120,0,7);x.fill();
+ x.setLineDash([14,10]);x.lineWidth=3;x.strokeStyle=Math.abs(co)>.85?'#7CFC9A':'rgba(255,255,255,.35)';x.beginPath();x.moveTo(770,512);x.lineTo(1260,512);x.stroke();x.setLineDash([]);
+ x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=2;x.beginPath();x.ellipse(1024,512,190,28,0,0,7);x.stroke();
+ x.fillStyle='rgba(80,170,255,.45)';x.beginPath();x.ellipse(1024,512,70+26*Math.abs(co),70,0,0,7);x.fill();
+ g=x.createRadialGradient(1004,492,5,1024,512,62);g.addColorStop(0,'#5fb4ff');g.addColorStop(1,'#124a9c');x.fillStyle=g;x.beginPath();x.arc(1024,512,62,0,7);x.fill();
+ x.fillStyle='#4caf50';[[-20,-10,16,10],[15,12,14,9],[22,-22,9,7]].forEach(b=>{x.beginPath();x.ellipse(1024+b[0],512+b[1],b[2],b[3],.5,0,7);x.fill()});
+ const r=24*m.s;x.save();x.beginPath();x.arc(m.x,m.y,r,0,7);x.clip();x.fillStyle='#2b3140';x.fillRect(m.x-r,m.y-r,2*r,2*r);x.fillStyle='#e9e6dc';x.fillRect(m.x-r,m.y-r,r,2*r);x.restore();
+ return c}
+
+/* ---- العارض ---- */
+let V=null,view=null,idx=0,tm;
+function tip(d,a){const s=document.createElement('span');s.className='lbl';s.textContent=a;d.appendChild(s)}
+function hs(x,y,label,title,text){return{yaw:Y(x),pitch:P(y),type:'custom',cssClass:'hs',createTooltipFunc:tip,createTooltipArgs:label,clickHandlerFunc:()=>info(title,text)}}
+function info(t,s){const i=$('info');i.innerHTML='<button class="btn s" onclick="this.parentNode.style.display=\'none\'">إغلاق</button><b>'+t+'</b><br>'+s;i.style.display='block'}
+let HID=[],uid=0;
+function mount(src,spots,v){
+ spots.forEach(h=>h.id='s'+(++uid));
+ if(v||!V){view=v||view;if(V){try{V.destroy()}catch(e){}$('pano').innerHTML=''}
+  const dyn=typeof src!=='string';
+  V=pannellum.viewer('pano',{type:'equirectangular',panorama:src,dynamic:dyn,dynamicUpdate:dyn,autoLoad:true,hfov:view.hfov,yaw:view.yaw,pitch:view.pitch,minHfov:50,maxHfov:120,compass:false,showFullscreenCtrl:true,orientationOnByDefault:false,hotSpots:spots});
+  V.on('error',m=>info('تعذّر عرض الصورة',String(m)))}
+ else{HID.forEach(i=>{try{V.removeHotSpot(i)}catch(e){}});spots.forEach(h=>{try{V.addHotSpot(h)}catch(e){}})}
+ HID=spots.map(h=>h.id)}
+function later(f){clearTimeout(tm);tm=setTimeout(f,150)}
+const pad=n=>String(n).padStart(2,'0'),hm=t=>pad(Math.floor(t))+':'+pad(Math.round(t%1*60)%60);
+
+/* ---- الأسئلة ---- */
+function ask(q,ok){const b=$('q');
+ b.innerHTML='<h3>🧪 سؤال تطبيقي</h3><p>'+q.q+'</p>'+q.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o.t+'</button>').join('')+'<div id="fb" aria-live="polite"></div>';
+ b.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const o=q.o[btn.dataset.i],f=$('fb');btn.classList.add(o.ok?'ok':'no');f.textContent=(o.ok?'✅ ':'🤔 ')+o.f;f.className=o.ok?'good':'bad';if(o.ok){b.querySelectorAll('.opt').forEach(z=>z.disabled=true);ok()}})}
+const nextBtn='<p><button class="btn" id="nx" disabled>التالي ←</button></p>';
+function unlock(){$('nx').disabled=false;$('nx').onclick=()=>go(idx+1)}
+
+/* ---- المشاهد ---- */
+const TH=CFG.TERMS;
+const SC=[
+{t:'١. الشاطئ',v:{yaw:0,pitch:-8,hfov:100},build(){
+ $('panel').innerHTML='<h2>🏖️ الشاطئ</h2><div class="task">🎯 مهمتك: حرّك شريط الوقت وراقب الماء والقمر. متى يكون الماء أعلى ما يمكن؟</div><label for="rs">⏰ الوقت: <b id="tl"></b></label><input type="range" id="rs" min="0" max="24" step="0.2" value="6.2"><div class="chips"><span id="c1"></span><span id="c2"></span></div><textarea id="pred" placeholder="✍️ توقعي: متى سيرتفع الماء أكثر؟ ولماذا؟"></textarea><div id="q"></div>'+nextBtn;
+ const rs=$('rs'),draw=()=>{const t=+rs.value,l=lvl(t),m=moonPos(t),up=Math.sin(2*PI*t/12.4)<0;
+  $('tl').textContent=hm(t);const c1=$('c1');c1.textContent=l>.85?'الماء عالٍ جدًا (مد عالٍ)':l<.15?'الماء منخفض جدًا (جزر)':up?'الماء يرتفع':'الماء ينخفض';c1.className=l>.85?'hi':l<.15?'lo':'';
+  $('c2').textContent=m?(m.alt>50?'القمر عالٍ في السماء':'القمر ظاهر قرب الأفق'):'القمر تحت الأفق (في الجهة الأخرى من الأرض)';
+  const sp=[hs(1024,800,'مقياس المد','مقياس المد','هذا المقياس يساعدنا على رؤية مستوى الماء. الخط المتقطع على الرمل يبيّن أعلى مكان وصل إليه الماء.')];
+  if(m)sp.push({yaw:m.az-180,pitch:m.alt,type:'custom',cssClass:'hs',createTooltipFunc:tip,createTooltipArgs:'القمر',clickHandlerFunc:()=>info('القمر','جاذبية القمر تسحب ماء البحر نحوه فيرتفع الماء. ويرتفع الماء أيضًا في الجهة المقابلة من الأرض. (نموذج مبسّط)')});
+  mount(CFG.PANO.beach||drawBeach(t),sp,first?SC[0].v:null);first=0};
+ let first=1;rs.oninput=()=>{$('tl').textContent=hm(+rs.value);later(draw)};draw();
+ ask({q:'بعد تحريك الشريط: متى كان الماء أعلى ما يمكن؟',o:[
+  {t:'عندما يكون القمر قريبًا من الأفق',f:'لا. عندما اقترب القمر من الأفق كان الماء منخفضًا (جزر). عُد وراقب الماء في ذلك الوقت.'},
+  {t:'عندما يكون القمر في أعلى السماء، أو في الجهة المقابلة من الأرض',ok:1,f:'أحسنت! جاذبية القمر تسحب الماء نحوه فيرتفع في الجهة المواجهة له، ويرتفع كذلك في الجهة المقابلة من الأرض. لذلك يحدث مدّان عاليان في اليوم في كثير من الشواطئ.'},
+  {t:'عندما تكون السماء مظلمة فقط',f:'الظلام ليس السبب. تغيّر مستوى الماء تبع موقع القمر لا لون السماء.'},
+  {t:'مستوى الماء لا يتغير أبدًا',f:'بل يتغير! حرّك الشريط وسترى الماء يرتفع وينخفض بانتظام.'}]},unlock)}},
+
+{t:'٢. المرفأ',v:{yaw:0,pitch:-15,hfov:100},build(){
+ const rows=CFG.TABLE.map((r,i)=>'<tr class="rw" data-i="'+i+'" tabindex="0"><td>'+r[0]+'</td><td>'+r[1]+' م</td><td>'+r[2]+'</td></tr>').join('');
+ $('panel').innerHTML='<h2>⚓ مرفأ الصيادين</h2><div class="task">🎯 مهمتك: الصياد سالم يسأل: «متى نخرج ومتى نعود؟» اقرأ الجدول وقرّر. قاربنا يحتاج ماءً ارتفاعه '+CFG.BOAT_MIN+' م على الأقل.</div><p><small>جدول تعليمي افتراضي. اضغط على صف لترى الماء في المرفأ.</small></p><table><tr><th>الوقت</th><th>ارتفاع الماء</th><th>الحالة</th></tr>'+rows+'</table><textarea id="pred" placeholder="✍️ اكتبي سبب قرارك: لماذا اخترت هذين الوقتين؟"></textarea><div id="q"></div>'+nextBtn;
+ let first=1;const show=i=>{const l=CFG.TABLE[i][1];document.querySelectorAll('.rw').forEach(r=>r.classList.toggle('sel',r.dataset.i==i));
+  mount(CFG.PANO.harbor||drawHarbor(l),[hs(1024,700,'مقياس الماء','مقياس ارتفاع الماء','يقيس ارتفاع الماء بالأمتار. الآن: '+l+' م.'),hs(420,640,'القارب','القارب','إذا انخفض الماء عن '+CFG.BOAT_MIN+' م يرتكز القارب على الطين ولا يستطيع الحركة.')],first?SC[1].v:null);first=0};
+ document.querySelectorAll('.rw').forEach(r=>{r.onclick=()=>show(r.dataset.i);r.onkeydown=e=>{if(e.key==='Enter')show(r.dataset.i)}});show(0);
+ ask({q:'متى يخرج الصيادون ومتى يعودون بأمان؟',o:[
+  {t:'يخرجون 12:15 ويعودون 15:30',f:'لا. عند 12:15 الماء 0.4 م وعند 15:30 هو 1.3 م، وكلاهما أقل من '+CFG.BOAT_MIN+' م، فيرتكز القارب على الطين.'},
+  {t:'يخرجون 06:00 ويعودون 18:30',ok:1,f:'أحسنت! عند 06:00 الماء 2.5 م وعند 18:30 هو 2.4 م، وكلاهما أعلى من '+CFG.BOAT_MIN+' م، فيخرجون ويعودون بأمان.'},
+  {t:'يخرجون 09:00 ويعودون 12:15',f:'لا. عند 09:00 الماء 1.3 م، وعند 12:15 هو 0.4 م (وقت الجزر). الماء أقل من اللازم.'},
+  {t:'يخرجون 12:15 ويعودون 18:30',f:'العودة 18:30 مناسبة (2.4 م)، لكن الخروج 12:15 غير ممكن لأن الماء 0.4 م فقط.'}]},unlock)}},
+
+{t:'٣. الفضاء',v:{yaw:-30,pitch:0,hfov:100},build(){
+ $('panel').innerHTML='<h2>🚀 الفضاء</h2><div class="task">🎯 مهمتك: حرّك القمر حول الأرض. متى يكون المد أعلى ما يمكن؟ ومتى يكون أقل؟ (الرسم مبالغ فيه للتوضيح)</div><textarea id="pred" placeholder="✍️ توقعي: في أي طور سيكون المد أعلى؟"></textarea><label for="ts">🌙 موقع القمر: <b id="pn"></b></label><input type="range" id="ts" min="0" max="360" step="5" value="90"><p><button class="btn s ph" data-v="0">محاق</button> <button class="btn s ph" data-v="90">تربيع أول</button> <button class="btn s ph" data-v="180">بدر</button> <button class="btn s ph" data-v="270">تربيع أخير</button></p><div class="chips"><span id="tc"></span></div><div class="bar"><i id="tb"></i></div><div id="q"></div>'+nextBtn;
+ let first=1;const ts=$('ts'),draw=()=>{const th=+ts.value,m=mpos(th);
+  mount(CFG.PANO.space||drawSpace(th),[hs(644,512,'الشمس','الشمس','الشمس أكبر بكثير من القمر، لكنها بعيدة جدًا، فيكون أثرها في المد أقل من أثر القمر.'),hs(1024,512,'الأرض','الأرض','الماء على الأرض يرتفع في الاتجاه نحو القمر والشمس وفي الاتجاه المعاكس.'),hs(m.x,m.y,'القمر','القمر','النصف المضيء من القمر يواجه الشمس دائمًا.')],first?SC[2].v:null);first=0};
+ const hud=()=>{const th=+ts.value,s=Math.abs(Math.cos(th*PI/180)),k=Math.round(th/90)%4,near=Math.abs(th-k*90)<=15;
+  $('pn').textContent=near?['محاق','تربيع أول','بدر','تربيع أخير'][k]:'طور انتقالي';
+  const c=$('tc');c.textContent=s>.7?TH.high+' ('+TH.highSci+')':s<.35?TH.low+' ('+TH.lowSci+')':'مد متوسط';c.className=s>.7?'hi':s<.35?'lo':'';$('tb').style.width=(30+70*s)+'%'};
+ ts.oninput=()=>{hud();later(draw)};document.querySelectorAll('.ph').forEach(b=>b.onclick=()=>{ts.value=b.dataset.v;hud();draw()});hud();draw();
+ ask({q:'متى يكون المد أعلى ما يمكن؟',o:[
+  {t:'في التربيع الأول والتربيع الأخير',f:'لا. في التربيع يتعامد اتجاها الشمس والقمر فيضعف أثرهما معًا، فيكون المد أقل ما يمكن ('+TH.low+').'},
+  {t:'عندما تكون الشمس والأرض والقمر على استقامة واحدة (المحاق والبدر)',ok:1,f:'ممتاز! في المحاق والبدر تتجه جاذبية الشمس والقمر في الاتجاه نفسه فيجتمع أثرهما، فيكون المد أعلى ما يمكن ('+TH.high+' ويسمى علميًا '+TH.highSci+').'},
+  {t:'عندما يكون القمر هلالًا رفيعًا فقط',f:'الهلال طور انتقالي، والمد فيه متوسط. المد الأعلى يحدث عند الاستقامة الواحدة.'},
+  {t:'المد ثابت ولا يتأثر بموقع القمر',f:'بل يتأثر. حرّك القمر وراقب الشريط الأخضر: يطول ويقصر حسب موقعه.'}]},unlock)}},
+
+{t:'٤. استنتاجك',v:null,build(){
+ $('panel').innerHTML='<h2>🏁 استنتاجك النهائي</h2><div class="task">بعد رحلتك: لماذا يكون الماء على الشاطئ أعلى في بعض الأيام من غيرها؟ اكتب استنتاجك في جملتين.</div><textarea id="fin" placeholder="أستنتج أن ... لأن ..."></textarea><p><button class="btn" id="sd">أرسل استنتاجي</button></p><div id="end"></div>';
+ $('sd').onclick=()=>{if($('fin').value.trim().length<12){$('end').innerHTML='<p><b>اكتب جملتين على الأقل، وفسّر بكلمة «لأن».</b></p>';return}
+  $('end').innerHTML='<div class="badge"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="60" fill="#ffb703"/><circle cx="65" cy="65" r="48" fill="#0f3460"/><path d="M25 70q10-12 20 0t20 0 20 0 20 0" stroke="#2ec4b6" stroke-width="6" fill="none"/><path d="M65 25l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffb703"/></svg><h2>🎉 أحسنت يا عالِم المحيطات الصغير!</h2><p>أنهيت الرحلة واستنتجت بنفسك. شارك استنتاجك مع معلمتك.</p></div><details><summary>قارن استنتاجك بهذا النموذج</summary><p>يكون المد أعلى حين تصطف الشمس والأرض والقمر على استقامة واحدة (المحاق والبدر) لأن جاذبيتهما تجتمع. ويكون أقل حين يتعامدان (التربيع) لأن أثرهما يضعف.</p></details><p><a class="btn" href="'+CFG.BACK_URL+'">العودة إلى واجهة الهدف التعليمي</a></p>'}}}
+];
+function go(i){idx=i;$('info').style.display='none';
+ document.querySelectorAll('#dots i').forEach((d,k)=>d.className=k<i?'done':k==i?'on':'');
+ $('ttl').textContent=SC[i].t;SC[i].build()}
+$('go').onclick=()=>{$('start').style.display='none';if(!V)go(0)};
+$('gd').onclick=()=>{$('start').style.display='flex';$('start').querySelector('details').open=true};
+</script>
+</body>
+</html>
